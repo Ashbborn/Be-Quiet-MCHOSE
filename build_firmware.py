@@ -48,9 +48,10 @@ def read_dir(data):
 
 
 def pick_table(tone_plain):
+    # every clip must start with a sync frame: checking only the first one is not enough, because
+    # the first EN clip offset also happens to hold a sync frame in the CN firmware (0.0.3.6)
     for variant, clips in CLIPS.items():
-        o = clips[0][0]
-        if tone_plain[o:o + len(SYNC)] == SYNC:
+        if all(tone_plain[o:o + len(SYNC)] == SYNC for o, _ln in clips):
             return variant, clips
     return None, None
 
